@@ -1,0 +1,65 @@
+{
+  "name": "kenya-farm-ecommerce",
+  "version": "1.0.0",
+  "description": "E-commerce platform for Kenya farm products and Chinese food",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "frontend",
+    "scripts"
+  ],
+  "scripts": {
+    "setup": "bash setup.sh",
+    "dev:gateway": "cd services/gateway && npm run dev",
+    "dev:auth": "cd services/auth && npm run dev",
+    "dev:products": "cd services/products && npm run dev",
+    "dev:cart": "cd services/cart && npm run dev",
+    "dev:inventory": "cd services/inventory && npm run dev",
+    "dev:orders": "cd services/orders && npm run dev",
+    "dev:payments": "cd services/payments && npm run dev",
+    "dev:search": "cd services/search && npm run dev",
+    "dev:notifications": "cd services/notifications && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build --workspaces",
+    "build:services": "npm run build --workspace=services/*",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "pm2 start ecosystem.config.js",
+    "stop": "pm2 stop ecosystem.config.js",
+    "restart": "pm2 restart ecosystem.config.js",
+    "logs": "pm2 logs",
+    "status": "pm2 status",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:prod": "docker-compose -f docker-compose.prod.yml up -d",
+    "seed": "cd scripts && npm run seed",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.1.1",
+    "turbo": "^1.11.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/kenya-farm-ecommerce.git"
+  },
+  "keywords": [
+    "ecommerce",
+    "kenya",
+    "farm-products",
+    "chinese-food",
+    "mpesa",
+    "microservices",
+    "nextjs",
+    "typescript"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
